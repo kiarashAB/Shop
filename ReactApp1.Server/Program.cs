@@ -22,14 +22,10 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Limits.MaxRequestBodySize = 1 * 1024 * 1024;
 });
 
-<<<<<<< HEAD
-=======
 var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("ConnectionStrings:Default تنظیم نشده است (appsettings.Development.json یا user-secrets).");
->>>>>>> 196f3501ea48083c04d0ed677b2e1a4e63e96b56
 
-
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(ConnectionString));
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
 
 // =========================
 // CORS
