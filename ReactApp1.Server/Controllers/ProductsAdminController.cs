@@ -25,9 +25,10 @@ public class ProductsAdminController(AppDbContext db, LedgerService ledger) : Co
     public async Task<IActionResult> Create(ProductDto d, CancellationToken ct)
     {
         Validate(d);
+        await EnsureRefsAsync(d, ct);
         if (await db.Products.AnyAsync(p => p.Sku == d.Sku || p.Slug == d.Slug, ct)) throw new DomainException("SKU یا اسلاگ تکراری است.", 409);
         var p = new Product();
-        Apply(p, d);
+        Apply(p, d, db);
         db.Products.Add(p);
         ledger.Audit(User.GetUserId(), "ProductCreate", "Product", null, d.Sku);
         await db.SaveChangesAsync(ct);
@@ -38,10 +39,11 @@ public class ProductsAdminController(AppDbContext db, LedgerService ledger) : Co
     public async Task<IActionResult> Update(int id, ProductDto d, CancellationToken ct)
     {
         Validate(d);
+        await EnsureRefsAsync(d, ct);
         var p = await db.Products.Include(x => x.Images).FirstOrDefaultAsync(x => x.Id == id, ct);
         if (p is null) return NotFound();
         if (await db.Products.AnyAsync(x => x.Id != id && (x.Sku == d.Sku || x.Slug == d.Slug), ct)) throw new DomainException("SKU یا اسلاگ تکراری است.", 409);
-        Apply(p, d);
+        Apply(p, d, db);
         p.ConcurrencyStamp = Guid.NewGuid();
         ledger.Audit(User.GetUserId(), "ProductUpdate", "Product", p.Id, d.Sku);
         await db.SaveChangesAsync(ct);
@@ -55,13 +57,21 @@ public class ProductsAdminController(AppDbContext db, LedgerService ledger) : Co
         if (d.DiscountPercent is < 0 or > 100) throw new DomainException("درصد تخفیف باید بین ۰ تا ۱۰۰ باشد.");
     }
 
-    static void Apply(Product p, ProductDto d)
+    async Task EnsureRefsAsync(ProductDto d, CancellationToken ct)
+    {
+        if (!await db.Categories.AnyAsync(c => c.Id == d.CategoryId, ct)) throw new DomainException("دسته‌بندی انتخاب‌شده وجود ندارد.");
+        if (d.BrandId is int b && !await db.Brands.AnyAsync(x => x.Id == b, ct)) throw new DomainException("برند انتخاب‌شده وجود ندارد.");
+    }
+
+    static void Apply(Product p, ProductDto d, AppDbContext db)
     {
         p.Name = d.Name.Trim(); p.Slug = d.Slug.Trim(); p.Sku = d.Sku.Trim(); p.PartNumber = d.PartNumber; p.CategoryId = d.CategoryId; p.BrandId = d.BrandId;
         p.Description = d.Description; p.SalePrice = d.SalePrice; p.DiscountPercent = d.DiscountPercent; p.Warranty = d.Warranty; p.Condition = d.Condition;
         p.IsPublished = d.IsPublished; p.SeoTitle = d.SeoTitle; p.SeoDescription = d.SeoDescription; p.SeoKeywords = d.SeoKeywords;
         if (d.ImageUrls is not null)
         {
+            // با DeleteBehavior.Restrict حذف از کالکشن به‌تنهایی کافی نیست؛ ردیف‌ها صریحاً حذف می‌شوند.
+            db.RemoveRange(p.Images.ToList());
             p.Images.Clear();
             for (var i = 0; i < d.ImageUrls.Count; i++) p.Images.Add(new ProductImage { Url = d.ImageUrls[i], Alt = d.Name, SortOrder = i });
         }

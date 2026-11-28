@@ -14,7 +14,16 @@ public static class DbInitializer
         {
             // اگر Migration ساخته شده باشد همان اعمال می‌شود؛ در غیر این صورت (توسعهٔ محلی) دیتابیس و جدول‌ها از روی مدل ساخته می‌شوند.
             if (db.Database.GetMigrations().Any()) await db.Database.MigrateAsync();
-            else await db.Database.EnsureCreatedAsync();
+            else
+            {
+                await db.Database.EnsureCreatedAsync();
+                // EnsureCreated جدول‌های جدید را به دیتابیس قدیمی اضافه نمی‌کند؛ اگر ساختار قدیمی باشد صریح خطا بدهیم.
+                try { await db.Orders.AsNoTracking().Select(o => o.Id).FirstOrDefaultAsync(); await db.Carts.AsNoTracking().Select(c => c.Id).FirstOrDefaultAsync(); }
+                catch (Microsoft.Data.SqlClient.SqlException ex) when (ex.Number is 208 or 207)
+                {
+                    throw new InvalidOperationException("ساختار دیتابیس با مدل فعلی هم‌خوان نیست. در توسعهٔ محلی دیتابیس GolrokhShop را یک‌بار Drop کنید تا از نو ساخته شود.", ex);
+                }
+            }
         }
 
         await SeedReferenceDataAsync(db);
