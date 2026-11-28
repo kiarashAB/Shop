@@ -22,6 +22,14 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Limits.MaxRequestBodySize = 1 * 1024 * 1024;
 });
 
+<<<<<<< HEAD
+=======
+var connectionString = builder.Configuration.GetConnectionString("Default")
+    ?? throw new InvalidOperationException("ConnectionStrings:Default تنظیم نشده است (appsettings.Development.json یا user-secrets).");
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
+
+>>>>>>> 79fac2ab56acd63c75982250391915b54bb75c12
 // =========================
 // CORS
 // فرانت‌اند با کوکی (credentials) به API وصل می‌شود؛ پس Origin باید مشخص باشد.
