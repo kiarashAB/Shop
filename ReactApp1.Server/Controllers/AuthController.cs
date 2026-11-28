@@ -19,7 +19,10 @@ public class AuthController(AppDbContext db, IPasswordHasher<AppUser> hasher) : 
     [HttpPost("login"), AllowAnonymous, EnableRateLimiting("auth")]
     public async Task<IActionResult> Login(LoginDto dto, CancellationToken ct)
     {
-        var u = await db.Users.FirstOrDefaultAsync(x => x.UserName == dto.UserName && x.IsActive, ct);
+        // مشتری با شماره موبایل (ارقام فارسی هم پذیرفته می‌شود)، کارکنان با نام کاربری وارد می‌شوند.
+        var loginName = (dto.UserName ?? "").Trim();
+        try { loginName = Validation.NormalizePhone(loginName); } catch (DomainException) { }
+        var u = await db.Users.FirstOrDefaultAsync(x => x.UserName == loginName && x.IsActive, ct);
         if (u is null || hasher.VerifyHashedPassword(u, u.PasswordHash, dto.Password) == PasswordVerificationResult.Failed)
             return Unauthorized(new { title = "نام کاربری یا رمز عبور اشتباه است." });
 

@@ -129,6 +129,10 @@ public class CartService(AppDbContext db)
     public async Task<List<CartItemDto>> MergeAsync(int userId, IEnumerable<CartItemDto>? guest, CancellationToken ct)
     {
         var current = await GetAsync(userId, ct);
-        return await ReplaceAsync(userId, current.Concat(guest ?? []), ct);
+        // برای هر کالا مقدار بیشتر نگه داشته می‌شود (جمع نمی‌شود) تا تکرار درخواست ادغام، تعداد را دو برابر نکند.
+        var merged = current.Concat(guest ?? [])
+            .GroupBy(i => i.ProductId)
+            .Select(g => new CartItemDto(g.Key, g.Max(i => i.Quantity)));
+        return await ReplaceAsync(userId, merged, ct);
     }
 }
