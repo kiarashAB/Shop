@@ -356,3 +356,8 @@ F:\kiarash\Shop\Shop\ReactApp1.Server\obj\Debug\net10.0\ReactApp1.Server.pdb
 F:\kiarash\Shop\Shop\ReactApp1.Server\obj\Debug\net10.0\ReactApp1.Server.genruntimeconfig.cache
 F:\kiarash\Shop\Shop\ReactApp1.Server\obj\Debug\net10.0\ref\ReactApp1.Server.dll
 >>>>>>> 17a540af37f7b4603ff807eec44ea9515b17f006
+C:\Users\kiarash.pc\Downloads\ReactApp1-stage1\ReactApp1\ReactApp1.Server\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\kiarash.pc\Downloads\ReactApp1-stage1\ReactApp1\ReactApp1.Server\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\kiarash.pc\Downloads\ReactApp1-stage1\ReactApp1\ReactApp1.Server\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\kiarash.pc\Downloads\ReactApp1-stage1\ReactApp1\ReactApp1.Server\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
+C:\Users\kiarash.pc\Downloads\ReactApp1-stage1\ReactApp1\ReactApp1.Server\obj\Debug\net10.0\HotReload\browser-tools-key.private.json
