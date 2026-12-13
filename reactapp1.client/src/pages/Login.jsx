@@ -17,16 +17,17 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  if (ready && user) return <Navigate to={user.role === 'Customer' ? next : '/'} replace />;
+  if (ready && user) return <Navigate to={user.role === 'Customer' ? next : '/admin'} replace />;
 
   const submit = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
-      if (mode === 'login') await login(form.userName.trim(), form.password);
-      else await register(form.fullName, form.phone, form.email, form.password);
-      navigate(next, { replace: true });
+      const u = mode === 'login'
+        ? await login(form.userName.trim(), form.password)
+        : await register(form.fullName, form.phone, form.email, form.password);
+      navigate(u?.role && u.role !== 'Customer' ? '/admin' : next, { replace: true });
     } catch (err) {
       setError(errMsg(err, 'ورود ناموفق بود. اطلاعات را بررسی کنید.'));
     } finally {

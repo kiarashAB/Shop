@@ -21,6 +21,19 @@ public class ProductsAdminController(AppDbContext db, LedgerService ledger) : Co
             .Select(p => new { p.Id, p.Name, p.Sku, p.PartNumber, p.SalePrice, p.AverageCost, p.StockQuantity, p.IsPublished, Category = p.Category!.Name }).ToListAsync(ct));
     }
 
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> Get(int id, CancellationToken ct)
+    {
+        var p = await db.Products.AsNoTracking().Include(x => x.Images).FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (p is null) return NotFound();
+        return Ok(new
+        {
+            p.Id, p.Name, p.Slug, p.Sku, p.PartNumber, p.CategoryId, p.BrandId, p.Description, p.SalePrice, p.DiscountPercent,
+            p.Warranty, Condition = p.Condition.ToString(), p.IsPublished, p.SeoTitle, p.SeoDescription, p.SeoKeywords, p.StockQuantity,
+            ImageUrls = p.Images.OrderBy(i => i.SortOrder).Select(i => i.Url).ToList()
+        });
+    }
+
     [HttpPost, Authorize(Roles = AppRoles.Catalog)]
     public async Task<IActionResult> Create(ProductDto d, CancellationToken ct)
     {

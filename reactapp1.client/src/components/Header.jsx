@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import useApi from '../hooks/useApi';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { isStaff } from '../lib/roles';
 import { CartIcon, SearchIcon, UserIcon } from './Icons';
 
 export default function Header() {
@@ -35,8 +36,8 @@ export default function Header() {
         <div className="flex items-center gap-5 text-sm">
           {user ? (
             <div className="flex items-center gap-4">
-              <Link to={isCustomer ? '/account' : '/login'} className="flex items-center gap-2 hover:text-brand whitespace-nowrap">
-                <UserIcon /> {user.fullName}
+              <Link to={isCustomer ? '/account' : isStaff(user) ? '/admin' : '/login'} className="flex items-center gap-2 hover:text-brand whitespace-nowrap">
+                <UserIcon /> {isStaff(user) ? 'پنل مدیریت' : user.fullName}
               </Link>
               <button onClick={async () => { await logout(); navigate('/'); }} className="text-gray-500 hover:text-brand">خروج</button>
             </div>
