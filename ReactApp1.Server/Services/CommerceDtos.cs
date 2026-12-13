@@ -2,6 +2,8 @@ using ReactApp1.Server.Domain;
 
 namespace ReactApp1.Server.Services;
 
+public record ForgotPasswordDto(string Identifier);
+public record ResetPasswordDto(string Token, string NewPassword);
 public record RegisterDto(string FullName, string Phone, string? Email, string Password);
 public record UpdateProfileDto(string FullName, string? Email);
 public record ChangePasswordDto(string CurrentPassword, string NewPassword);

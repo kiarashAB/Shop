@@ -137,3 +137,15 @@ public class Shipment
     public DateTime ShippedAt { get; set; } = DateTime.UtcNow;
     public string? Note { get; set; }
 }
+
+/// توکن یک‌بارمصرف بازیابی رمز. فقط هش SHA-256 توکن ذخیره می‌شود (نشت دیتابیس لینک قابل‌استفاده نمی‌دهد).
+public class PasswordResetToken
+{
+    public int Id { get; set; }
+    public int UserId { get; set; }
+    public AppUser? User { get; set; }
+    public string TokenHash { get; set; } = "";
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime ExpiresAt { get; set; }
+    public DateTime? UsedAt { get; set; }
+}
