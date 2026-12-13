@@ -24,13 +24,6 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Limits.MaxRequestBodySize = 1 * 1024 * 1024; // 1MB
 });
 
-<<<<<<< HEAD
-
-
-var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
-
-if (allowedOrigins == null || allowedOrigins.Length == 0)
-=======
 // ---------------------------------------------------------------
 // Database
 // ---------------------------------------------------------------
@@ -46,7 +39,6 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(conn
 // ---------------------------------------------------------------
 var allowedOrigins = config.GetSection("Cors:AllowedOrigins").Get<string[]>();
 if (allowedOrigins is null || allowedOrigins.Length == 0)
->>>>>>> 4d236250380fbb38841e9bea2726fd5db70f75f9
 {
     allowedOrigins =
     [
