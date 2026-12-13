@@ -6,6 +6,8 @@ export default function useApi(url, params) {
   const key = JSON.stringify(params ?? {});
 
   useEffect(() => {
+    // url خالی (null) یعنی درخواستی لازم نیست.
+    if (!url) { setState({ data: null, loading: false, error: null }); return undefined; }
     const controller = new AbortController();
     setState((s) => ({ ...s, loading: true, error: null }));
     api.get(url, { params: JSON.parse(key), signal: controller.signal })

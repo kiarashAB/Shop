@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import Header from './components/Header';
 import RequireCustomer from './components/RequireCustomer';
+import RequireStaff from './components/RequireStaff';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import Cart from './pages/Cart';
@@ -16,6 +17,20 @@ import Dashboard from './pages/account/Dashboard';
 import OrderDetail from './pages/account/OrderDetail';
 import Orders from './pages/account/Orders';
 import Profile from './pages/account/Profile';
+import AdminCategories from './pages/admin/AdminCategories';
+import AdminParties from './pages/admin/AdminParties';
+import AdminPurchases from './pages/admin/AdminPurchases';
+import AdminShipping from './pages/admin/AdminShipping';
+import AdminStock from './pages/admin/AdminStock';
+import AdminUsers from './pages/admin/AdminUsers';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminDiscounts from './pages/admin/AdminDiscounts';
+import AdminInvoice from './pages/admin/AdminInvoice';
+import AdminLayout from './pages/admin/AdminLayout';
+import AdminOrderDetail from './pages/admin/AdminOrderDetail';
+import AdminOrders from './pages/admin/AdminOrders';
+import AdminProductForm from './pages/admin/AdminProductForm';
+import AdminProducts from './pages/admin/AdminProducts';
 
 export default function App() {
   return (
@@ -37,6 +52,22 @@ export default function App() {
                 <Route path="orders/:id" element={<OrderDetail />} />
                 <Route path="addresses" element={<Addresses />} />
                 <Route path="profile" element={<Profile />} />
+              </Route>
+              <Route path="/admin" element={<RequireStaff><AdminLayout /></RequireStaff>}>
+                <Route index element={<AdminDashboard />} />
+                <Route path="orders" element={<AdminOrders />} />
+                <Route path="orders/:id" element={<AdminOrderDetail />} />
+                <Route path="orders/:id/invoice" element={<AdminInvoice />} />
+                <Route path="products" element={<AdminProducts />} />
+                <Route path="products/new" element={<AdminProductForm />} />
+                <Route path="products/:id" element={<AdminProductForm />} />
+                <Route path="discounts" element={<AdminDiscounts />} />
+                <Route path="categories" element={<AdminCategories />} />
+                <Route path="stock" element={<AdminStock />} />
+                <Route path="purchases" element={<AdminPurchases />} />
+                <Route path="parties" element={<AdminParties />} />
+                <Route path="shipping" element={<AdminShipping />} />
+                <Route path="users" element={<AdminUsers />} />
               </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>

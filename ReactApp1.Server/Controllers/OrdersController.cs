@@ -121,6 +121,13 @@ public class AdminOrdersController(AppDbContext db, OrderService orders) : Contr
         return Ok(new { order = OrderViews.Detail(o), payments, customer });
     }
 
+    /// حساب‌های نقد/بانک برای ثبت پرداخت (OrderManager به لیست حسابداری دسترسی ندارد).
+    [HttpGet("payment-accounts"), Authorize(Roles = AppRoles.OrdersAndFinance)]
+    public async Task<IActionResult> PaymentAccounts(CancellationToken ct) =>
+        Ok(await db.FinancialAccounts.AsNoTracking()
+            .Where(a => a.IsActive && (a.Kind == AccountKind.Cash || a.Kind == AccountKind.Bank))
+            .OrderBy(a => a.Code).Select(a => new { a.Id, a.Name, Kind = a.Kind.ToString() }).ToListAsync(ct));
+
     [HttpPost("{id:int}/status"), Authorize(Roles = AppRoles.Orders)]
     public async Task<IActionResult> ChangeStatus(int id, OrderStatusDto dto, CancellationToken ct)
     {
