@@ -14,8 +14,65 @@ using ReactApp1.Server.Services;
 namespace ReactApp1.Server.Controllers;
 
 [ApiController, Route("api/auth")]
-public class AuthController(AppDbContext db, IPasswordHasher<AppUser> hasher) : ControllerBase
+public class AuthController(AppDbContext db, IPasswordHasher<AppUser> hasher, IEmailSender email, IConfiguration config, IHostEnvironment env, ILogger<AuthController> log) : ControllerBase
 {
+    const string ForgotMessage = "اگر برای این حساب ایمیل ثبت شده باشد، لینک بازیابی رمز به آن ارسال می‌شود. اگر ایمیلی ثبت نکرده‌اید با فروشگاه تماس بگیرید.";
+    static string Hash(string token) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(token)));
+
+    /// درخواست لینک بازیابی رمز (فقط حساب مشتری). پاسخ همیشه یکسان است تا وجود یا نبود حساب لو نرود.
+    [HttpPost("forgot-password"), AllowAnonymous, EnableRateLimiting("auth")]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordDto dto, CancellationToken ct)
+    {
+        string phone;
+        try { phone = Validation.NormalizePhone(dto.Identifier); }
+        catch (DomainException) { return Ok(new { message = ForgotMessage }); }
+
+        var user = await db.Users.FirstOrDefaultAsync(u => u.UserName == phone && u.IsActive && u.Role == UserRole.Customer, ct);
+        var to = user is null ? null : await db.Parties.AsNoTracking().Where(p => p.UserId == user.Id).Select(p => p.Email).FirstOrDefaultAsync(ct);
+        if (user is null || string.IsNullOrWhiteSpace(to)) return Ok(new { message = ForgotMessage });
+
+        // توکن‌های قبلی باطل می‌شوند؛ هر درخواست فقط یک لینک معتبر دارد.
+        var now = DateTime.UtcNow;
+        foreach (var old in await db.PasswordResetTokens.Where(t => t.UserId == user.Id && t.UsedAt == null).ToListAsync(ct)) old.UsedAt = now;
+
+        var token = Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)).Replace('+', '-').Replace('/', '_').TrimEnd('=');
+        db.PasswordResetTokens.Add(new PasswordResetToken { UserId = user.Id, TokenHash = Hash(token), ExpiresAt = now.AddMinutes(30) });
+        db.AuditLogs.Add(new AuditLog { UserId = user.Id, Action = "PasswordResetRequest", Entity = "AppUser", EntityId = user.Id });
+        await db.SaveChangesAsync(ct);
+
+        var baseUrl = (config["App:PublicUrl"] ?? "https://localhost:22324").TrimEnd('/');
+        var link = $"{baseUrl}/reset-password?token={token}";
+        try
+        {
+            await email.SendAsync(to, "بازیابی رمز عبور گلرخ",
+                $"برای تعیین رمز جدید روی لینک زیر بزنید (۳۰ دقیقه اعتبار دارد):
+{link}
+
+اگر شما درخواست نداده‌اید، این ایمیل را نادیده بگیرید.", ct);
+            // فقط در توسعه (بدون SMTP) لینک برای تست در لاگ دیده می‌شود.
+            if (env.IsDevelopment()) log.LogInformation("Password reset link for {User}: {Link}", user.UserName, link);
+        }
+        catch (Exception ex) { log.LogError(ex, "ارسال ایمیل بازیابی رمز ناموفق بود."); }
+        return Ok(new { message = ForgotMessage });
+    }
+
+    [HttpPost("reset-password"), AllowAnonymous, EnableRateLimiting("auth")]
+    public async Task<IActionResult> ResetPassword(ResetPasswordDto dto, CancellationToken ct)
+    {
+        var password = Validation.Password(dto.NewPassword);
+        var hash = Hash((dto.Token ?? "").Trim());
+        var now = DateTime.UtcNow;
+        var t = await db.PasswordResetTokens.Include(x => x.User).FirstOrDefaultAsync(x => x.TokenHash == hash, ct);
+        if (t is null || t.UsedAt != null || t.ExpiresAt < now || t.User is null || !t.User.IsActive || t.User.Role != UserRole.Customer)
+            throw new DomainException("لینک بازیابی نامعتبر یا منقضی شده است. دوباره درخواست دهید.", 400);
+
+        t.User.PasswordHash = hasher.HashPassword(t.User, password);
+        t.UsedAt = now;
+        db.AuditLogs.Add(new AuditLog { UserId = t.UserId, Action = "PasswordReset", Entity = "AppUser", EntityId = t.UserId });
+        await db.SaveChangesAsync(ct);
+        return Ok(new { message = "رمز عبور تغییر کرد. اکنون وارد شوید." });
+    }
+
     [HttpPost("login"), AllowAnonymous, EnableRateLimiting("auth")]
     public async Task<IActionResult> Login(LoginDto dto, CancellationToken ct)
     {

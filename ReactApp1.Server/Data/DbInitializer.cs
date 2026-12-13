@@ -18,7 +18,7 @@ public static class DbInitializer
             {
                 await db.Database.EnsureCreatedAsync();
                 // EnsureCreated جدول‌های جدید را به دیتابیس قدیمی اضافه نمی‌کند؛ اگر ساختار قدیمی باشد صریح خطا بدهیم.
-                try { await db.Orders.AsNoTracking().Select(o => o.Id).FirstOrDefaultAsync(); await db.Carts.AsNoTracking().Select(c => c.Id).FirstOrDefaultAsync(); }
+                try { await db.Orders.AsNoTracking().Select(o => o.Id).FirstOrDefaultAsync(); await db.Carts.AsNoTracking().Select(c => c.Id).FirstOrDefaultAsync(); await db.PasswordResetTokens.AsNoTracking().Select(t => t.Id).FirstOrDefaultAsync(); }
                 catch (Microsoft.Data.SqlClient.SqlException ex) when (ex.Number is 208 or 207)
                 {
                     throw new InvalidOperationException("ساختار دیتابیس با مدل فعلی هم‌خوان نیست. در توسعهٔ محلی دیتابیس GolrokhShop را یک‌بار Drop کنید تا از نو ساخته شود.", ex);

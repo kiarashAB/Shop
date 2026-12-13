@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { errMsg } from '../lib/errors';
 
@@ -60,7 +60,8 @@ export default function Login() {
             <input required autoFocus value={form.userName} onChange={set('userName')} className={field} /></div>
         )}
         <div><label className="mb-1.5 block text-sm text-gray-600">رمز عبور{mode === 'register' && ' (حداقل ۸ کاراکتر)'}</label>
-          <input required type="password" minLength={mode === 'register' ? 8 : undefined} value={form.password} onChange={set('password')} className={field} /></div>
+          <input required type="password" minLength={mode === 'register' ? 8 : undefined} value={form.password} onChange={set('password')} className={field} />
+          {mode === 'login' && <Link to="/forgot-password" className="mt-2 inline-block text-xs text-gray-500 hover:text-brand">رمز عبورم را فراموش کرده‌ام</Link>}</div>
 
         {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p>}
 

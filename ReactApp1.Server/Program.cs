@@ -121,6 +121,7 @@ builder.Services.AddScoped<PurchaseService>();
 builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddSingleton<IPasswordHasher<AppUser>, PasswordHasher<AppUser>>();
+builder.Services.AddSingleton<IEmailSender, EmailSender>();
 
 // ---------------------------------------------------------------
 // پشت Reverse Proxy (پیش‌فرض خاموش)

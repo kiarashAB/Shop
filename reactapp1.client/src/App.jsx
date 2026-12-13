@@ -6,10 +6,12 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
+import ForgotPassword from './pages/ForgotPassword';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import ProductDetail from './pages/ProductDetail';
+import ResetPassword from './pages/ResetPassword';
 import Shop from './pages/Shop';
 import AccountLayout from './pages/account/AccountLayout';
 import Addresses from './pages/account/Addresses';
@@ -45,6 +47,8 @@ export default function App() {
               <Route path="/product/:slug" element={<ProductDetail />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/checkout" element={<RequireCustomer><Checkout /></RequireCustomer>} />
               <Route path="/account" element={<RequireCustomer><AccountLayout /></RequireCustomer>}>
                 <Route index element={<Dashboard />} />
