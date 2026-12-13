@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from '../components/Icons';
 import useApi from '../hooks/useApi';
+import useTitle from '../hooks/useTitle';
 import { useCart } from '../context/CartContext';
 import { formatNumber, formatToman } from '../lib/format';
 
@@ -12,6 +13,7 @@ export default function ProductDetail() {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const { add, MAX_QTY } = useCart();
+  useTitle(p?.seoTitle || p?.name, p?.seoDescription || undefined);
 
   if (loading) return <p className="py-32 text-center text-gray-400">در حال بارگذاری…</p>;
   if (error?.response?.status === 404 || (!loading && !p)) {

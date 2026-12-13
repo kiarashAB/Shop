@@ -6,6 +6,7 @@ import PromoCards from '../components/PromoCards';
 import SectionTitle from '../components/SectionTitle';
 import StoryRow from '../components/StoryRow';
 import useApi from '../hooks/useApi';
+import useTitle from '../hooks/useTitle';
 import { ArrowLeft } from '../components/Icons';
 
 function BestSellers() {
@@ -26,6 +27,7 @@ function BestSellers() {
 }
 
 export default function Home() {
+  useTitle(null);
   return (
     <>
       <StoryRow />

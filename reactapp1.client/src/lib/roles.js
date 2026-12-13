@@ -7,6 +7,11 @@ export const ROLE_GROUPS = {
   ordersEdit: ['SuperAdmin', 'Admin', 'OrderManager'],
   payments: ['SuperAdmin', 'Admin', 'OrderManager', 'Accountant'],
   discounts: ['SuperAdmin', 'Admin', 'OrderManager'],
+  settings: ['SuperAdmin', 'Admin'],
+  stock: ['SuperAdmin', 'Admin', 'InventoryManager'],
+  stockFinance: ['SuperAdmin', 'Admin', 'InventoryManager', 'Accountant'],
+  finance: ['SuperAdmin', 'Admin', 'Accountant'],
+  people: ['SuperAdmin', 'Admin', 'Accountant', 'OrderManager', 'Support', 'InventoryManager'],
 };
 export const can = (user, group) => !!user && ROLE_GROUPS[group].includes(user.role);
 export const isStaff = (user) => !!user && STAFF_ROLES.includes(user.role);

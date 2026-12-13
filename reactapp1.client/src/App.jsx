@@ -17,6 +17,12 @@ import Dashboard from './pages/account/Dashboard';
 import OrderDetail from './pages/account/OrderDetail';
 import Orders from './pages/account/Orders';
 import Profile from './pages/account/Profile';
+import AdminCategories from './pages/admin/AdminCategories';
+import AdminParties from './pages/admin/AdminParties';
+import AdminPurchases from './pages/admin/AdminPurchases';
+import AdminShipping from './pages/admin/AdminShipping';
+import AdminStock from './pages/admin/AdminStock';
+import AdminUsers from './pages/admin/AdminUsers';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminDiscounts from './pages/admin/AdminDiscounts';
 import AdminInvoice from './pages/admin/AdminInvoice';
@@ -56,6 +62,12 @@ export default function App() {
                 <Route path="products/new" element={<AdminProductForm />} />
                 <Route path="products/:id" element={<AdminProductForm />} />
                 <Route path="discounts" element={<AdminDiscounts />} />
+                <Route path="categories" element={<AdminCategories />} />
+                <Route path="stock" element={<AdminStock />} />
+                <Route path="purchases" element={<AdminPurchases />} />
+                <Route path="parties" element={<AdminParties />} />
+                <Route path="shipping" element={<AdminShipping />} />
+                <Route path="users" element={<AdminUsers />} />
               </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>

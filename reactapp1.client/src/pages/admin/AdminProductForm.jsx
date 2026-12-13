@@ -3,12 +3,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import api from '../../api/client';
 import useApi from '../../hooks/useApi';
 import { errMsg } from '../../lib/errors';
+import ImageUploader from '../../components/ImageUploader';
 import { formatNumber } from '../../lib/format';
 
 const field = 'w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-brand';
 const empty = {
   name: '', slug: '', sku: '', partNumber: '', categoryId: '', brandId: '', description: '', priceToman: '', discountPercent: '0',
-  warranty: '', condition: 'New', isPublished: true, seoTitle: '', seoDescription: '', seoKeywords: '', images: '',
+  warranty: '', condition: 'New', isPublished: true, seoTitle: '', seoDescription: '', seoKeywords: '', images: [],
 };
 
 function Label({ children, hint }) {
@@ -36,7 +37,7 @@ export default function AdminProductForm() {
       description: product.description ?? '', priceToman: String(Math.round(product.salePrice / 10)),
       discountPercent: String(product.discountPercent), warranty: product.warranty ?? '', condition: product.condition,
       isPublished: product.isPublished, seoTitle: product.seoTitle ?? '', seoDescription: product.seoDescription ?? '',
-      seoKeywords: product.seoKeywords ?? '', images: (product.imageUrls ?? []).join('\n'),
+      seoKeywords: product.seoKeywords ?? '', images: product.imageUrls ?? [],
     });
   }, [product]);
 
@@ -44,8 +45,7 @@ export default function AdminProductForm() {
     e.preventDefault();
     setError(''); setSaved(false);
     const toman = Number(String(f.priceToman).replace(/[^\d]/g, ''));
-    const urls = f.images.split('\n').map((x) => x.trim()).filter(Boolean);
-    if (urls.some((u) => !/^(https?:\/\/|\/)/i.test(u))) return setError('آدرس تصاویر باید با http://، https:// یا / شروع شود.');
+    const urls = f.images;
     const body = {
       name: f.name.trim(), slug: f.slug.trim(), sku: f.sku.trim(), partNumber: f.partNumber.trim() || null,
       categoryId: Number(f.categoryId), brandId: f.brandId ? Number(f.brandId) : null,
@@ -98,8 +98,8 @@ export default function AdminProductForm() {
           <select value={f.condition} onChange={set('condition')} className={field}><option value="New">نو</option><option value="Sealed">پلمپ</option><option value="Used">دست‌دوم</option></select></div>
         <label className="flex items-center gap-2 self-end pb-2 text-sm"><input type="checkbox" checked={f.isPublished} onChange={set('isPublished')} /> منتشر شود (در فروشگاه نمایش داده شود)</label>
         <div className="md:col-span-2"><Label>توضیحات</Label><textarea rows={5} value={f.description} onChange={set('description')} className={field} /></div>
-        <div className="md:col-span-2"><Label hint="هر آدرس در یک خط؛ اولی تصویر اصلی است. آپلود فایل هنوز پیاده نشده">آدرس تصاویر</Label>
-          <textarea rows={4} dir="ltr" value={f.images} onChange={set('images')} className={field} placeholder="https://…/image-1.jpg" /></div>
+        <div className="md:col-span-2"><Label hint="اولین تصویر، تصویر اصلی است">تصاویر محصول</Label>
+          <ImageUploader urls={f.images} onChange={(images) => setF((s) => ({ ...s, images }))} /></div>
       </section>
 
       <section className="grid gap-4 rounded-3xl bg-white p-6 shadow-[0_8px_24px_rgba(0,0,0,.06)]">

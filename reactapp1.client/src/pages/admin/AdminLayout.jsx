@@ -9,7 +9,13 @@ export default function AdminLayout() {
     ['/admin', 'پیشخوان', true, true],
     ['/admin/orders', 'سفارش‌ها', false, can(user, 'ordersView')],
     ['/admin/products', 'محصولات', false, can(user, 'catalogView')],
+    ['/admin/categories', 'دسته‌ها و برندها', false, can(user, 'catalogEdit')],
     ['/admin/discounts', 'کدهای تخفیف', false, can(user, 'discounts')],
+    ['/admin/stock', 'موجودی و کاردکس', false, can(user, 'stockFinance')],
+    ['/admin/purchases', 'خرید و رسید انبار', false, can(user, 'stockFinance')],
+    ['/admin/parties', 'طرف‌حساب‌ها', false, can(user, 'people')],
+    ['/admin/shipping', 'روش‌های ارسال', false, can(user, 'settings')],
+    ['/admin/users', 'کاربران', false, can(user, 'settings')],
   ].filter((i) => i[3]);
   const cls = ({ isActive }) => `block rounded-xl px-4 py-2.5 text-sm ${isActive ? 'bg-brand text-white' : 'text-gray-600 hover:bg-gray-100'}`;
 
