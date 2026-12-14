@@ -13,7 +13,16 @@ public static class DbInitializer
         if (migrate)
         {
             // اگر Migration ساخته شده باشد همان اعمال می‌شود؛ در غیر این صورت (توسعهٔ محلی) دیتابیس و جدول‌ها از روی مدل ساخته می‌شوند.
-            if (db.Database.GetMigrations().Any()) await db.Database.MigrateAsync();
+            if (db.Database.GetMigrations().Any())
+            {
+                // دیتابیسی که قبلاً با EnsureCreated ساخته شده تاریخچهٔ Migration ندارد و MigrateAsync روی آن با «There is already an object named …» می‌شکند.
+                if (!(await db.Database.GetAppliedMigrationsAsync()).Any()
+                    && await db.Database.SqlQueryRaw<int>("SELECT COUNT(*) AS [Value] FROM sys.tables WHERE name = 'Users'").SingleAsync() > 0)
+                {
+                    throw new InvalidOperationException("دیتابیس از قبل بدون Migration ساخته شده است. در توسعهٔ محلی دیتابیس GolrokhShop را یک‌بار Drop کنید تا با Migration ساخته شود.");
+                }
+                await db.Database.MigrateAsync();
+            }
             else
             {
                 await db.Database.EnsureCreatedAsync();
