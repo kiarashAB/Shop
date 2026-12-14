@@ -45,10 +45,7 @@ public class AuthController(AppDbContext db, IPasswordHasher<AppUser> hasher, IE
         try
         {
             await email.SendAsync(to, "بازیابی رمز عبور گلرخ",
-                $"برای تعیین رمز جدید روی لینک زیر بزنید (۳۰ دقیقه اعتبار دارد):
-{link}
-
-اگر شما درخواست نداده‌اید، این ایمیل را نادیده بگیرید.", ct);
+                $"برای تعیین رمز جدید روی لینک زیر بزنید (۳۰ دقیقه اعتبار دارد):\n{link}\n\nاگر شما درخواست نداده‌اید، این ایمیل را نادیده بگیرید.", ct);
             // فقط در توسعه (بدون SMTP) لینک برای تست در لاگ دیده می‌شود.
             if (env.IsDevelopment()) log.LogInformation("Password reset link for {User}: {Link}", user.UserName, link);
         }
