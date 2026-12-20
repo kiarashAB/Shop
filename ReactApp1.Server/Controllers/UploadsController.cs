@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ReactApp1.Server.Domain;
 using ReactApp1.Server.Infrastructure;
 
 namespace ReactApp1.Server.Controllers;
