@@ -1,9 +1,11 @@
 import { Route, Routes } from 'react-router-dom';
+import Footer from './components/Footer';
 import Header from './components/Header';
 import RequireCustomer from './components/RequireCustomer';
 import RequireStaff from './components/RequireStaff';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { SiteProvider } from './context/SiteContext';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import ForgotPassword from './pages/ForgotPassword';
@@ -22,6 +24,7 @@ import Profile from './pages/account/Profile';
 import AdminCategories from './pages/admin/AdminCategories';
 import AdminParties from './pages/admin/AdminParties';
 import AdminPurchases from './pages/admin/AdminPurchases';
+import AdminSettings from './pages/admin/AdminSettings';
 import AdminShipping from './pages/admin/AdminShipping';
 import AdminStock from './pages/admin/AdminStock';
 import AdminUsers from './pages/admin/AdminUsers';
@@ -36,9 +39,10 @@ import AdminProducts from './pages/admin/AdminProducts';
 
 export default function App() {
   return (
+    <SiteProvider>
     <AuthProvider>
       <CartProvider>
-        <div className="min-h-screen pb-24">
+        <div className="min-h-screen">
           <Header />
           <main>
             <Routes>
@@ -72,12 +76,15 @@ export default function App() {
                 <Route path="parties" element={<AdminParties />} />
                 <Route path="shipping" element={<AdminShipping />} />
                 <Route path="users" element={<AdminUsers />} />
+                <Route path="settings" element={<AdminSettings />} />
               </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
+          <Footer />
         </div>
       </CartProvider>
     </AuthProvider>
+    </SiteProvider>
   );
 }
