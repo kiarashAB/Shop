@@ -16,6 +16,7 @@ export default function AdminLayout() {
     ['/admin/parties', 'طرف‌حساب‌ها', false, can(user, 'people')],
     ['/admin/shipping', 'روش‌های ارسال', false, can(user, 'settings')],
     ['/admin/users', 'کاربران', false, can(user, 'settings')],
+    ['/admin/settings', 'تنظیمات سایت', false, can(user, 'settings')],
   ].filter((i) => i[3]);
   const cls = ({ isActive }) => `block rounded-xl px-4 py-2.5 text-sm ${isActive ? 'bg-brand text-white' : 'text-gray-600 hover:bg-gray-100'}`;
 

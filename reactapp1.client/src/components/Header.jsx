@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import useApi from '../hooks/useApi';
 import { useAuth } from '../context/AuthContext';
+import { useSite } from '../context/SiteContext';
 import { useCart } from '../context/CartContext';
 import { isStaff } from '../lib/roles';
 import { CartIcon, SearchIcon, UserIcon } from './Icons';
@@ -12,6 +13,7 @@ export default function Header() {
   const navigate = useNavigate();
   const { user, logout, isCustomer } = useAuth();
   const { count } = useCart();
+  const { site } = useSite() ?? {};
 
   const submit = (e) => {
     e.preventDefault();
@@ -21,10 +23,11 @@ export default function Header() {
   const navClass = ({ isActive }) => `whitespace-nowrap hover:text-brand ${isActive ? 'text-brand' : ''}`;
 
   return (
-    <header className="mx-auto max-w-[1440px] px-6 pt-1">
+    <header className="border-b border-primary bg-primary/40">
+    <div className="mx-auto max-w-[1440px] px-6 pt-1">
       <div className="flex items-center gap-6 py-3">
         <Link to="/" className="border-b border-navy pb-0.5 text-3xl font-light tracking-wide whitespace-nowrap">
-          گلرخ
+          {site?.logoUrl ? <img src={site.logoUrl} alt={site.siteName} className="h-10 w-auto" /> : (site?.siteName ?? 'گلرخ')}
         </Link>
         <form onSubmit={submit} className="flex h-12 flex-1 items-center gap-2 rounded-2xl border border-gray-200 bg-white px-4 shadow-sm">
           <SearchIcon className="text-gray-400" />
@@ -62,6 +65,7 @@ export default function Header() {
         ))}
         <Link to="/shop?discounted=true" className="mr-auto rounded-xl bg-red-50 px-4 py-2 text-sm text-brand whitespace-nowrap">پیشنهاد ویژه</Link>
       </nav>
+    </div>
     </header>
   );
 }

@@ -149,3 +149,67 @@ public class PasswordResetToken
     public DateTime ExpiresAt { get; set; }
     public DateTime? UsedAt { get; set; }
 }
+
+/// تنظیمات عمومی سایت (هدر، فوتر، اطلاعات تماس و رنگ‌بندی). فقط یک ردیف با Id=1 وجود دارد.
+public class SiteSettings
+{
+    public int Id { get; set; } = 1;
+    [System.ComponentModel.DataAnnotations.MaxLength(100)]
+    public string SiteName { get; set; } = "";
+    [System.ComponentModel.DataAnnotations.MaxLength(200)]
+    public string SiteTitle { get; set; } = "";
+    [System.ComponentModel.DataAnnotations.MaxLength(500)]
+    public string? SiteDescription { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(500)]
+    public string? LogoUrl { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(500)]
+    public string? LogoDarkUrl { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(500)]
+    public string? FaviconUrl { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(50)]
+    public string? Phone { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(50)]
+    public string? Phone2 { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(150)]
+    public string? Email { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(500)]
+    public string? Address { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(200)]
+    public string? WorkingHours { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(1000)]
+    public string? FooterAbout { get; set; }
+    public string FooterLinksJson { get; set; } = "[]";
+    public string SocialLinksJson { get; set; } = "[]";
+    public string TrustBadgesJson { get; set; } = "[]";
+    [System.ComponentModel.DataAnnotations.MaxLength(300)]
+    public string Copyright { get; set; } = "";
+    public bool ShowAbout { get; set; } = true;
+    public bool ShowQuickLinks { get; set; } = true;
+    public bool ShowCategories { get; set; } = true;
+    public bool ShowContact { get; set; } = true;
+    public bool ShowHours { get; set; } = true;
+    public bool ShowSocial { get; set; } = true;
+    public bool ShowTrustBadges { get; set; } = true;
+    [System.ComponentModel.DataAnnotations.MaxLength(7)]
+    public string PrimaryColor { get; set; } = "";
+    [System.ComponentModel.DataAnnotations.MaxLength(7)]
+    public string SecondaryColor { get; set; } = "";
+    [System.ComponentModel.DataAnnotations.MaxLength(7)]
+    public string AccentColor { get; set; } = "";
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+    public static SiteSettings CreateDefault() => new()
+    {
+        Id = 1,
+        SiteName = "گلرخ",
+        SiteTitle = "گلرخ | فروشگاه اینترنتی لوازم آرایشی و بهداشتی",
+        SiteDescription = "خرید آنلاین لوازم آرایشی، مراقبت پوست و مو، عطر و بهداشتی با ضمانت اصالت کالا.",
+        FooterAbout = "گلرخ فروشگاه اینترنتی لوازم آرایشی و بهداشتی است. محصولات اصل را با قیمت شفاف و ارسال مطمئن تحویل می‌گیرید.",
+        FooterLinksJson = "[{\"label\":\"صفحه اصلی\",\"url\":\"/\"},{\"label\":\"فروشگاه\",\"url\":\"/shop\"},{\"label\":\"سبد خرید\",\"url\":\"/cart\"},{\"label\":\"حساب کاربری\",\"url\":\"/account\"}]",
+        Copyright = "© {year} گلرخ. تمامی حقوق محفوظ است.",
+        PrimaryColor = "#FFCED8",
+        SecondaryColor = "#FFF4DE",
+        AccentColor = "#FFE8C4",
+        UpdatedAt = DateTime.UtcNow,
+    };
+}
