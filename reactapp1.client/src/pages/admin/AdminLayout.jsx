@@ -14,6 +14,8 @@ export default function AdminLayout() {
     ['/admin/stock', 'موجودی و کاردکس', false, can(user, 'stockFinance')],
     ['/admin/purchases', 'خرید و رسید انبار', false, can(user, 'stockFinance')],
     ['/admin/parties', 'طرف‌حساب‌ها', false, can(user, 'people')],
+    ['/admin/home', 'صفحهٔ اصلی', false, can(user, 'content')],
+    ['/admin/banners', 'بنرها', false, can(user, 'content')],
     ['/admin/shipping', 'روش‌های ارسال', false, can(user, 'settings')],
     ['/admin/users', 'کاربران', false, can(user, 'settings')],
     ['/admin/settings', 'تنظیمات سایت', false, can(user, 'settings')],

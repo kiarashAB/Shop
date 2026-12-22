@@ -4,7 +4,7 @@ import { formatNumber } from '../lib/format';
 import { ArrowLeft } from './Icons';
 import SectionTitle from './SectionTitle';
 
-export default function CategoryGrid() {
+export default function CategoryGrid({ title = 'دسته بندی', accent = 'محصولات' }) {
   const { data } = useApi('/categories');
   const items = (data ?? []).filter((c) => !c.parentId);
   if (items.length === 0) return null;
@@ -12,7 +12,7 @@ export default function CategoryGrid() {
   return (
     <section className="mt-16 bg-surface py-14">
       <div className="mx-auto max-w-[1440px] px-6">
-        <SectionTitle plain="دسته بندی" accent="محصولات" bg="Categories" />
+        <SectionTitle plain={title} accent={accent} bg="Categories" />
         <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
           {items.map((c) => (
             <Link key={c.id} to={`/shop?category=${c.slug}`} className="rounded-3xl bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,.06)] transition hover:-translate-y-1">

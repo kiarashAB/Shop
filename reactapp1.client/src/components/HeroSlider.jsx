@@ -18,10 +18,10 @@ export default function HeroSlider() {
   const s = slides[i % slides.length];
 
   return (
-    <section className="relative mx-auto mt-4 h-[460px] max-w-[1440px] overflow-hidden rounded-[44px] bg-gradient-to-br from-stone-200 to-stone-100">
-      <img src={s.imageUrl} alt={s.title} className="absolute bottom-0 left-0 h-full max-w-[55%] object-contain object-bottom" />
-      <div className="absolute inset-y-0 right-0 flex w-1/2 flex-col justify-center gap-6 pr-16">
-        <h1 className="inline-block w-fit bg-gradient-to-t from-sand from-35% to-transparent to-35% text-5xl font-black leading-tight">{s.title}</h1>
+    <section className="relative mx-auto mt-4 h-[300px] max-w-[1440px] overflow-hidden rounded-[28px] bg-gradient-to-br from-primary to-secondary md:h-[460px] md:rounded-[44px]">
+      <img src={s.imageUrl} alt={s.title} className="absolute bottom-0 left-0 h-full max-w-[40%] object-contain md:max-w-[55%] object-bottom" />
+      <div className="absolute inset-y-0 right-0 flex w-3/5 flex-col justify-center gap-3 pr-6 md:w-1/2 md:gap-6 md:pr-16">
+        <h1 className="inline-block w-fit bg-gradient-to-t from-sand from-35% to-transparent to-35% text-2xl font-black leading-tight md:text-5xl">{s.title}</h1>
         {s.discountLabel && <div className="text-4xl font-black text-brand">{s.subtitle} <span className="text-5xl">{s.discountLabel}</span></div>}
         {!s.discountLabel && s.subtitle && <p className="text-xl text-gray-600">{s.subtitle}</p>}
         {s.linkUrl && (

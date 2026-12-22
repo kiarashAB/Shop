@@ -21,6 +21,8 @@ import Dashboard from './pages/account/Dashboard';
 import OrderDetail from './pages/account/OrderDetail';
 import Orders from './pages/account/Orders';
 import Profile from './pages/account/Profile';
+import AdminBanners from './pages/admin/AdminBanners';
+import AdminHome from './pages/admin/AdminHome';
 import AdminCategories from './pages/admin/AdminCategories';
 import AdminParties from './pages/admin/AdminParties';
 import AdminPurchases from './pages/admin/AdminPurchases';
@@ -77,6 +79,8 @@ export default function App() {
                 <Route path="shipping" element={<AdminShipping />} />
                 <Route path="users" element={<AdminUsers />} />
                 <Route path="settings" element={<AdminSettings />} />
+                <Route path="home" element={<AdminHome />} />
+                <Route path="banners" element={<AdminBanners />} />
               </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>

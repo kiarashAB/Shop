@@ -35,6 +35,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<OrderStatusHistory> OrderStatusHistories => Set<OrderStatusHistory>();
     public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
     public DbSet<SiteSettings> SiteSettings => Set<SiteSettings>();
+    public DbSet<HomeSection> HomeSections => Set<HomeSection>();
     public DbSet<Shipment> Shipments => Set<Shipment>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder b)
@@ -47,6 +48,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         m.Entity<AppUser>().HasIndex(x => x.UserName).IsUnique();
         m.Entity<PasswordResetToken>().HasIndex(x => x.TokenHash).IsUnique();
         m.Entity<SiteSettings>().Property(x => x.Id).ValueGeneratedNever();
+        m.Entity<HomeSection>().HasIndex(x => x.Key).IsUnique();
         m.Entity<Category>().HasIndex(x => x.Slug).IsUnique();
         m.Entity<Brand>().HasIndex(x => x.Slug).IsUnique();
 
