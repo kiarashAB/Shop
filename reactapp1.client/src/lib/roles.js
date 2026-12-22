@@ -8,6 +8,7 @@ export const ROLE_GROUPS = {
   payments: ['SuperAdmin', 'Admin', 'OrderManager', 'Accountant'],
   discounts: ['SuperAdmin', 'Admin', 'OrderManager'],
   settings: ['SuperAdmin', 'Admin'],
+  content: ['SuperAdmin', 'Admin', 'ContentManager'],
   stock: ['SuperAdmin', 'Admin', 'InventoryManager'],
   stockFinance: ['SuperAdmin', 'Admin', 'InventoryManager', 'Accountant'],
   finance: ['SuperAdmin', 'Admin', 'Accountant'],

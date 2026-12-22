@@ -213,3 +213,33 @@ public class SiteSettings
         UpdatedAt = DateTime.UtcNow,
     };
 }
+
+/// بخش‌های صفحهٔ اصلی. Key ثابت است (نوع بخش)؛ مدیر عنوان، ترتیب، فعال بودن و (برای «پیشنهادی») محصولات را تعیین می‌کند.
+public class HomeSection
+{
+    public int Id { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(50)]
+    public string Key { get; set; } = "";
+    [System.ComponentModel.DataAnnotations.MaxLength(100)]
+    public string Title { get; set; } = "";
+    [System.ComponentModel.DataAnnotations.MaxLength(100)]
+    public string? Accent { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(300)]
+    public string? Description { get; set; }
+    public bool IsActive { get; set; } = true;
+    public int SortOrder { get; set; }
+    public int Limit { get; set; } = 8;
+    public string ProductIdsJson { get; set; } = "[]";
+
+    public static List<HomeSection> CreateDefaults() =>
+    [
+        new() { Key = "stories", Title = "تازه‌های فروشگاه", SortOrder = 0, Limit = 12 },
+        new() { Key = "hero", Title = "بنر اصلی", SortOrder = 1 },
+        new() { Key = "promo", Title = "بنرهای تبلیغاتی", SortOrder = 2 },
+        new() { Key = "categories", Title = "دسته‌بندی", Accent = "محصولات", SortOrder = 3 },
+        new() { Key = "bestsellers", Title = "پرفروش‌ترین", Accent = "محصولات", SortOrder = 4, Limit = 8 },
+        new() { Key = "newest", Title = "جدیدترین", Accent = "محصولات", SortOrder = 5, Limit = 8 },
+        new() { Key = "discounted", Title = "محصولات", Accent = "تخفیف‌دار", SortOrder = 6, Limit = 8 },
+        new() { Key = "featured", Title = "پیشنهاد", Accent = "ویژه", SortOrder = 7, IsActive = false, Limit = 8 },
+    ];
+}

@@ -78,6 +78,9 @@ public static class DbInitializer
         if (!await db.ShippingMethods.AnyAsync())
             db.ShippingMethods.Add(new ShippingMethod { Name = "ارسال استاندارد", Description = "هزینه طبق تنظیمات فروشگاه", Price = 0, SortOrder = 0 });
 
+        if (!await db.HomeSections.AnyAsync())
+            db.HomeSections.AddRange(HomeSection.CreateDefaults());
+
         if (!await db.SiteSettings.AnyAsync())
             db.SiteSettings.Add(SiteSettings.CreateDefault());
 
