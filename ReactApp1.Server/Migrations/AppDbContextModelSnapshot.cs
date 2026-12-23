@@ -826,8 +826,6 @@ namespace ReactApp1.Server.Migrations
                     b.ToTable("Parties");
                 });
 
-<<<<<<< HEAD
-=======
             modelBuilder.Entity("ReactApp1.Server.Domain.PasswordResetToken", b =>
                 {
                     b.Property<int>("Id")
@@ -1026,9 +1024,6 @@ namespace ReactApp1.Server.Migrations
                     b.ToTable("HomeSections");
                 });
 
-<<<<<<< HEAD
->>>>>>> b9f0fa6173563411468e141e7bc6b1feedd3ecc8
-=======
             modelBuilder.Entity("ReactApp1.Server.Domain.ContactRequest", b =>
                 {
                     b.Property<int>("Id")
@@ -1102,7 +1097,6 @@ namespace ReactApp1.Server.Migrations
                     b.ToTable("FaqItems");
                 });
 
->>>>>>> 2610836 (Home: brands, FAQ, consult form sections; admin FAQ + requests; brand filter)
             modelBuilder.Entity("ReactApp1.Server.Domain.PartyTransaction", b =>
                 {
                     b.Property<int>("Id")
@@ -1142,40 +1136,6 @@ namespace ReactApp1.Server.Migrations
                     b.HasIndex("PartyId", "Date");
 
                     b.ToTable("PartyTransactions");
-                });
-
-            modelBuilder.Entity("ReactApp1.Server.Domain.PasswordResetToken", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("TokenHash")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<DateTime?>("UsedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TokenHash")
-                        .IsUnique();
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("PasswordResetTokens");
                 });
 
             modelBuilder.Entity("ReactApp1.Server.Domain.Payment", b =>
@@ -1614,122 +1574,6 @@ namespace ReactApp1.Server.Migrations
                     b.ToTable("ShippingMethods");
                 });
 
-            modelBuilder.Entity("ReactApp1.Server.Domain.SiteSettings", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("int");
-
-                    b.Property<string>("AccentColor")
-                        .IsRequired()
-                        .HasMaxLength(7)
-                        .HasColumnType("nvarchar(7)");
-
-                    b.Property<string>("Address")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("Copyright")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
-
-                    b.Property<string>("FaviconUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("FooterAbout")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
-                    b.Property<string>("FooterLinksJson")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("LogoDarkUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("LogoUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("Phone")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Phone2")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("PrimaryColor")
-                        .IsRequired()
-                        .HasMaxLength(7)
-                        .HasColumnType("nvarchar(7)");
-
-                    b.Property<string>("SecondaryColor")
-                        .IsRequired()
-                        .HasMaxLength(7)
-                        .HasColumnType("nvarchar(7)");
-
-                    b.Property<bool>("ShowAbout")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("ShowCategories")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("ShowContact")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("ShowHours")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("ShowQuickLinks")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("ShowSocial")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("ShowTrustBadges")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("SiteDescription")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("SiteName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("SiteTitle")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("SocialLinksJson")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("TrustBadgesJson")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("WorkingHours")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("SiteSettings");
-                });
-
             modelBuilder.Entity("ReactApp1.Server.Domain.Warehouse", b =>
                 {
                     b.Property<int>("Id")
@@ -1913,6 +1757,17 @@ namespace ReactApp1.Server.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("ReactApp1.Server.Domain.PasswordResetToken", b =>
+                {
+                    b.HasOne("ReactApp1.Server.Domain.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("ReactApp1.Server.Domain.PartyTransaction", b =>
                 {
                     b.HasOne("ReactApp1.Server.Domain.FinancialDocument", "FinancialDocument")
@@ -1928,17 +1783,6 @@ namespace ReactApp1.Server.Migrations
                         .IsRequired();
 
                     b.Navigation("FinancialDocument");
-                });
-
-            modelBuilder.Entity("ReactApp1.Server.Domain.PasswordResetToken", b =>
-                {
-                    b.HasOne("ReactApp1.Server.Domain.AppUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ReactApp1.Server.Domain.Payment", b =>
