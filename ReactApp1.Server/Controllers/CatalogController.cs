@@ -22,7 +22,7 @@ public class CatalogController(AppDbContext db) : ControllerBase
             .Select(b => new { b.Id, b.Title, b.Subtitle, b.DiscountLabel, b.ButtonText, b.ImageUrl, b.LinkUrl }).ToListAsync(ct));
 
     [HttpGet("products"), EnableRateLimiting("search")]
-    public async Task<IActionResult> Products([FromQuery] string? categorySlug, [FromQuery] string? search, [FromQuery] bool discounted,
+    public async Task<IActionResult> Products([FromQuery] string? categorySlug, [FromQuery] string? search, [FromQuery] bool discounted, [FromQuery] string? brandSlug,
         [FromQuery] string sort = "new", [FromQuery] int page = 1, [FromQuery] int pageSize = 12, CancellationToken ct = default)
     {
         pageSize = Math.Clamp(pageSize, 1, 48);
@@ -30,6 +30,7 @@ public class CatalogController(AppDbContext db) : ControllerBase
         var q = db.Products.AsNoTracking().Where(p => p.IsPublished);
         if (!string.IsNullOrWhiteSpace(categorySlug)) q = q.Where(p => p.Category!.Slug == categorySlug);
         if (!string.IsNullOrWhiteSpace(search)) q = q.Where(p => p.Name.Contains(search) || p.Sku == search || p.PartNumber == search);
+        if (!string.IsNullOrWhiteSpace(brandSlug)) q = q.Where(p => p.Brand != null && p.Brand.Slug == brandSlug);
         if (discounted) q = q.Where(p => p.DiscountPercent > 0);
         q = sort switch
         {

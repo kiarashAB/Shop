@@ -22,6 +22,8 @@ import OrderDetail from './pages/account/OrderDetail';
 import Orders from './pages/account/Orders';
 import Profile from './pages/account/Profile';
 import AdminBanners from './pages/admin/AdminBanners';
+import AdminFaqs from './pages/admin/AdminFaqs';
+import AdminRequests from './pages/admin/AdminRequests';
 import AdminHome from './pages/admin/AdminHome';
 import AdminCategories from './pages/admin/AdminCategories';
 import AdminParties from './pages/admin/AdminParties';
@@ -81,6 +83,8 @@ export default function App() {
                 <Route path="settings" element={<AdminSettings />} />
                 <Route path="home" element={<AdminHome />} />
                 <Route path="banners" element={<AdminBanners />} />
+                <Route path="faqs" element={<AdminFaqs />} />
+                <Route path="requests" element={<AdminRequests />} />
               </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>

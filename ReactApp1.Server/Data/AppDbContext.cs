@@ -36,6 +36,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
     public DbSet<SiteSettings> SiteSettings => Set<SiteSettings>();
     public DbSet<HomeSection> HomeSections => Set<HomeSection>();
+    public DbSet<FaqItem> FaqItems => Set<FaqItem>();
+    public DbSet<ContactRequest> ContactRequests => Set<ContactRequest>();
     public DbSet<Shipment> Shipments => Set<Shipment>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder b)

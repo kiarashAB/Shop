@@ -13,12 +13,13 @@ export default function Shop() {
   const [params, setParams] = useSearchParams();
   const category = params.get('category') || '';
   const search = params.get('search') || '';
+  const brand = params.get('brand') || '';
   const discounted = params.get('discounted') === 'true';
   const sort = params.get('sort') || 'new';
   const page = Number(params.get('page') || 1);
 
   const { data: categories } = useApi('/categories');
-  const { data, loading, error } = useApi('/products', { categorySlug: category || undefined, search: search || undefined, discounted, sort, page, pageSize: 12 });
+  const { data, loading, error } = useApi('/products', { categorySlug: category || undefined, brandSlug: brand || undefined, search: search || undefined, discounted, sort, page, pageSize: 12 });
 
   const items = data?.items ?? [];
   const total = data?.total ?? 0;
@@ -36,12 +37,14 @@ export default function Shop() {
   };
 
   const activeCategory = categories?.find((c) => c.slug === category);
+  const { data: brands } = useApi(brand ? '/brands' : null);
+  const activeBrand = brands?.find((b) => b.slug === brand);
 
   return (
     <div className="mx-auto max-w-[1440px] px-6 py-10">
       <SectionTitle
-        plain={activeCategory ? activeCategory.name : search ? `نتایج جستجوی «${search}»` : 'همه'}
-        accent={activeCategory || search ? '' : 'محصولات'}
+        plain={activeBrand ? `برند ${activeBrand.name}` : activeCategory ? activeCategory.name : search ? `نتایج جستجوی «${search}»` : 'همه'}
+        accent={activeBrand || activeCategory || search ? '' : 'محصولات'}
         bg="Shop"
       />
 

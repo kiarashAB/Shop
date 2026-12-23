@@ -16,6 +16,8 @@ export default function AdminLayout() {
     ['/admin/parties', 'طرف‌حساب‌ها', false, can(user, 'people')],
     ['/admin/home', 'صفحهٔ اصلی', false, can(user, 'content')],
     ['/admin/banners', 'بنرها', false, can(user, 'content')],
+    ['/admin/faqs', 'سؤالات متداول', false, can(user, 'content')],
+    ['/admin/requests', 'درخواست‌های مشاوره', false, can(user, 'people')],
     ['/admin/shipping', 'روش‌های ارسال', false, can(user, 'settings')],
     ['/admin/users', 'کاربران', false, can(user, 'settings')],
     ['/admin/settings', 'تنظیمات سایت', false, can(user, 'settings')],

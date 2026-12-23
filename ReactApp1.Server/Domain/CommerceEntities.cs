@@ -241,5 +241,38 @@ public class HomeSection
         new() { Key = "newest", Title = "جدیدترین", Accent = "محصولات", SortOrder = 5, Limit = 8 },
         new() { Key = "discounted", Title = "محصولات", Accent = "تخفیف‌دار", SortOrder = 6, Limit = 8 },
         new() { Key = "featured", Title = "پیشنهاد", Accent = "ویژه", SortOrder = 7, IsActive = false, Limit = 8 },
+        new() { Key = "consult", Title = "درخواست مشاوره", Description = "نام و شماره تماس خود را بگذارید تا کارشناسان ما با شما تماس بگیرند.", SortOrder = 8 },
+        new() { Key = "brands", Title = "برندهای", Accent = "فروشگاه", SortOrder = 9 },
+        new() { Key = "faq", Title = "سؤالات", Accent = "متداول", SortOrder = 10 },
     ];
+}
+
+public class FaqItem
+{
+    public int Id { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(300)]
+    public string Question { get; set; } = "";
+    [System.ComponentModel.DataAnnotations.MaxLength(2000)]
+    public string Answer { get; set; } = "";
+    public int SortOrder { get; set; }
+    public bool IsActive { get; set; } = true;
+}
+
+/// درخواست مشاوره / استعلام که مشتری از صفحهٔ اصلی ثبت می‌کند (Kind: consult | inquiry | other، Status: New | InProgress | Done).
+public class ContactRequest
+{
+    public int Id { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(100)]
+    public string Name { get; set; } = "";
+    [System.ComponentModel.DataAnnotations.MaxLength(20)]
+    public string Phone { get; set; } = "";
+    [System.ComponentModel.DataAnnotations.MaxLength(30)]
+    public string Kind { get; set; } = "consult";
+    [System.ComponentModel.DataAnnotations.MaxLength(1000)]
+    public string? Message { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(20)]
+    public string Status { get; set; } = "New";
+    [System.ComponentModel.DataAnnotations.MaxLength(500)]
+    public string? AdminNote { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

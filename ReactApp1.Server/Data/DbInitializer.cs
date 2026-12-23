@@ -78,8 +78,11 @@ public static class DbInitializer
         if (!await db.ShippingMethods.AnyAsync())
             db.ShippingMethods.Add(new ShippingMethod { Name = "ارسال استاندارد", Description = "هزینه طبق تنظیمات فروشگاه", Price = 0, SortOrder = 0 });
 
-        if (!await db.HomeSections.AnyAsync())
-            db.HomeSections.AddRange(HomeSection.CreateDefaults());
+        // بخش‌های جدید به دیتابیس‌های موجود هم اضافه می‌شوند (بدون دست‌زدن به بخش‌های فعلی).
+        var haveKeys = await db.HomeSections.Select(s => s.Key).ToListAsync();
+        var nextOrder = haveKeys.Count == 0 ? 0 : await db.HomeSections.MaxAsync(s => s.SortOrder) + 1;
+        foreach (var d in HomeSection.CreateDefaults().Where(d => !haveKeys.Contains(d.Key)))
+            { d.SortOrder = haveKeys.Count == 0 ? d.SortOrder : nextOrder++; db.HomeSections.Add(d); }
 
         if (!await db.SiteSettings.AnyAsync())
             db.SiteSettings.Add(SiteSettings.CreateDefault());

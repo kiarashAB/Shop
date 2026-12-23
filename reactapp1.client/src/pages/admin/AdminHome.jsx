@@ -6,7 +6,7 @@ import { errMsg } from '../../lib/errors';
 const field = 'w-full rounded-xl border border-gray-200 px-3 py-2 text-sm outline-none focus:border-brand';
 const KEY_LABEL = {
   stories: 'نوار تازه‌ها', hero: 'اسلایدر اصلی (بنرها)', promo: 'کارت‌های تبلیغاتی (بنرها)', categories: 'دسته‌بندی‌ها',
-  bestsellers: 'پرفروش‌ترین‌ها', newest: 'جدیدترین‌ها', discounted: 'تخفیف‌دارها', featured: 'محصولات پیشنهادی (انتخابی)',
+  bestsellers: 'پرفروش‌ترین‌ها', newest: 'جدیدترین‌ها', discounted: 'تخفیف‌دارها', featured: 'محصولات پیشنهادی (انتخابی)', consult: 'فرم درخواست مشاوره', brands: 'برندها', faq: 'سؤالات متداول',
 };
 const HAS_LIMIT = ['stories', 'bestsellers', 'newest', 'discounted'];
 

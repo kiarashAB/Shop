@@ -5,6 +5,9 @@ import ProductCard from '../components/ProductCard';
 import PromoCards from '../components/PromoCards';
 import SectionTitle from '../components/SectionTitle';
 import StoryRow from '../components/StoryRow';
+import BrandsRow from '../components/BrandsRow';
+import FaqSection from '../components/FaqSection';
+import ConsultSection from '../components/ConsultSection';
 import useApi from '../hooks/useApi';
 import useTitle from '../hooks/useTitle';
 import { ArrowLeft } from '../components/Icons';
@@ -55,6 +58,9 @@ function Section({ s }) {
     case 'hero': return <HeroSlider />;
     case 'promo': return <PromoCards />;
     case 'categories': return <CategoryGrid title={s.title} accent={s.accent} />;
+    case 'brands': return <BrandsRow title={s.title} accent={s.accent} />;
+    case 'faq': return <FaqSection title={s.title} accent={s.accent} />;
+    case 'consult': return <ConsultSection title={s.title} description={s.description} />;
     case 'bestsellers': case 'newest': case 'discounted': case 'featured': return <ProductSection section={s} />;
     default: return null;
   }
